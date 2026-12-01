@@ -4,7 +4,7 @@
 
 Le projet utilise les API [Open-Meteo](https://open-meteo.com/) pour rechercher les villes et récupérer les données météorologiques.
 
-[Consulter le dépôt Météora](https://github.com/bloomMethod/meteora)
+[Consulter le dépôt Météora](https://bloommethod.github.io/meteora/)
 
 ## ✨ Fonctionnalités
 
