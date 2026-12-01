@@ -1,0 +1,49 @@
+@use "../abstracts/variables" as *;
+
+.search {
+  display: grid;
+  grid-template-columns: 1fr 100px 200px;
+  gap: 10px;
+  margin-bottom: 80px;
+
+  &__input {
+    padding: 16px;
+    border-radius: 10px;
+    border: 1px solid $color-border;
+    background-color: $color-surface-dark;
+    color: $color-text;
+    font-size: 15px;
+    &:focus {
+      border: 1px solid $color-primary;
+      box-shadow: 0px 0px 4px $color-primary;
+    }
+  }
+
+   &__button {
+    background-color: $color-primary;
+    border: none;
+    cursor: pointer;
+    text-transform: capitalize;
+    font-weight: bold;
+    border-radius: 10px;
+    color: rgba(0, 0, 0, 0.888);
+    font-size: 17px;
+    transition: transform 0.2s ease;
+    &:hover {
+      transform: translateY(-2px);
+    }
+  }
+  &__location {
+    background-color: $color-surface-light;
+    border: 1px solid $color-border;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    color: $color-text;
+    font-size: 17px;
+    transition: transform 0.2s ease;
+    &:hover {
+      transform: translateY(-2px);
+    }
+  }
+}

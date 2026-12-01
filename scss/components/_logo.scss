@@ -1,0 +1,27 @@
+@use "../abstracts/variables" as *;
+
+.header {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  margin-bottom: 50px;
+  &__link {
+    display: grid;
+    grid-template-columns: 45px 1fr;
+    align-items: center;
+    text-decoration: none;
+  }
+  &__icon {
+    font-size: 25px;
+  }
+  &__title {
+    color: $color-text;
+    font-weight: bold;
+    font-size: 20px;
+  }
+  &__tagline {
+    justify-self: end;
+    color: $color-text-muted;
+    font-size: 16px;
+  }
+}

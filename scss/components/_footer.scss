@@ -1,0 +1,8 @@
+@use "../abstracts/variables" as *;
+
+.footer {
+  &__text {
+    color: $color-text-muted;
+    font-size: 13px;
+  }
+}

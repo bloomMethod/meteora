@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Application météo</title>
+    <link rel="stylesheet" href="css/styles-new.css" />
+  </head>
+  <body>
+    <div class="weather-app">
+      <header class="header">
+        <a href="#" class="header__link">
+          <span class="header__icon">☀️</span>
+          <p class="header__title">Météora</p>
+        </a>
+        <span class="header__tagline">La météo, où que vous soyez.</span>
+      </header>
+      <div class="search">
+        <input
+          type="text"
+          placeholder="Insérez une ville.."
+          id="input"
+          class="search__input"
+        />
+        <button id="buscar" class="search__button">chercher</button>
+        <button class="search__location">Utiliser ma position</button>
+      </div>
+      <div class="weather" id="results">
+        <p class="weather__empty">
+          Insérez une ville pour consulter le climat...
+        </p>
+      </div>
+      <footer class="footer">
+        <p class="footer__text">
+          Projet réalisé avec REST Api, HTML, CSS et JS.
+        </p>
+      </footer>
+    </div>
+
+    <script type="module" src="js/script.js"></script>
+  </body>
+</html>
