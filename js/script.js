@@ -12,38 +12,67 @@ import {
 
 import { getUserLocationWeather } from "./geolocation.js";
 
+import { renderLoading } from "./components/loadingView.js";
+
 const input = document.getElementById("input");
 const buscar = document.getElementById("buscar");
 const results = document.getElementById("results");
 const locationButton = document.querySelector(".search__location");
 
+// Durée minimale d'affichage de l'animation
+const LOADING_MIN_DURATION = 1500;
+
+function waitForLoading(startTime) {
+  const elapsedTime = Date.now() - startTime;
+  const remainingTime = Math.max(
+    0,
+    LOADING_MIN_DURATION - elapsedTime,
+  );
+
+  return new Promise(function (resolve) {
+    setTimeout(resolve, remainingTime);
+  });
+}
+
 // Rechercher et afficher la météo d'une ville
 async function searchWeather(cityName) {
+  const loadingStartTime = Date.now();
+
   try {
-    results.innerHTML = "";
+    results.replaceChildren(renderLoading());
 
     const city = await getCityCoordinates(cityName);
 
-    const weatherData = await getWeatherData(city.latitude, city.longitude);
+    const weatherData = await getWeatherData(
+      city.latitude,
+      city.longitude,
+    );
 
-    const currentWeather = renderCurrentWeather(city.name, weatherData.current);
+    const currentWeather = renderCurrentWeather(
+      city.name,
+      weatherData.current,
+    );
 
     const forecast = renderForecast(weatherData.forecast);
 
-    results.appendChild(currentWeather);
-    results.appendChild(forecast);
+    await waitForLoading(loadingStartTime);
+
+    results.replaceChildren(currentWeather, forecast);
   } catch (error) {
     console.error("Une erreur est survenue :", error.message);
+
+    await waitForLoading(loadingStartTime);
 
     const errorMessage = renderErrorMessage(
       "Impossible de récupérer la météo. Veuillez réessayer",
     );
 
-    results.appendChild(errorMessage);
+    results.replaceChildren(errorMessage);
   }
 }
 
 // Obtenir la météo selon la position de l'utilisateur
+
 function getUserLocation() {
   if (!navigator.geolocation) {
     results.innerHTML = "";
@@ -56,11 +85,13 @@ function getUserLocation() {
     return;
   }
 
+  const loadingStartTime = Date.now();
+
+  results.replaceChildren(renderLoading());
+
   navigator.geolocation.getCurrentPosition(
     async function (position) {
       try {
-        results.innerHTML = "";
-
         const latitude = position.coords.latitude;
         const longitude = position.coords.longitude;
 
@@ -78,19 +109,22 @@ function getUserLocation() {
 
         const forecast = renderForecast(weatherData.forecast);
 
-        results.appendChild(currentWeather);
-        results.appendChild(forecast);
+        await waitForLoading(loadingStartTime);
+
+        results.replaceChildren(currentWeather, forecast);
       } catch (error) {
         console.error("Erreur de géolocalisation :", error.message);
+
+        await waitForLoading(loadingStartTime);
 
         const errorMessage = renderErrorMessage(
           "Impossible de récupérer la météo de votre position.",
         );
 
-        results.appendChild(errorMessage);
+        results.replaceChildren(errorMessage);
       }
     },
-    function (error) {
+    async function (error) {
       console.error("Erreur de géolocalisation :", error.code, error.message);
 
       let message = "";
@@ -116,10 +150,10 @@ function getUserLocation() {
             "Impossible d'obtenir votre position. Veuillez rechercher une ville.";
       }
 
-      results.innerHTML = "";
+      await waitForLoading(loadingStartTime);
 
       const errorMessage = renderErrorMessage(message);
-      results.appendChild(errorMessage);
+      results.replaceChildren(errorMessage);
     },
     {
       enableHighAccuracy: false,
@@ -128,6 +162,7 @@ function getUserLocation() {
     },
   );
 }
+
 
 // Lancer la recherche avec le bouton
 buscar.addEventListener("click", function () {

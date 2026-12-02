@@ -1,3 +1,4 @@
+@charset "UTF-8";
 * {
   margin: 0px;
   padding: 0px;
@@ -311,6 +312,138 @@ body {
   .weather-app .footer__text {
     font-size: 10px;
     text-align: center;
+  }
+}
+.weather-loading {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 300px;
+  padding: 30px 15px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #65baff 0%, #a9ddff 65%, #d9efff 100%);
+  margin-bottom: 50px;
+}
+.weather-loading::before, .weather-loading::after {
+  content: "☁️";
+  position: absolute;
+  font-size: 65px;
+  opacity: 0.8;
+  animation: loading-clouds 12s linear infinite;
+}
+.weather-loading::before {
+  top: 20px;
+  left: -80px;
+}
+.weather-loading::after {
+  bottom: 45px;
+  right: -80px;
+  animation-delay: -6s;
+}
+.weather-loading__birds {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  min-height: 140px;
+  z-index: 1;
+}
+.weather-loading__bird {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 150px;
+  height: 138px;
+  flex: 0 0 150px;
+  animation: loading-fly 1.2s ease-in-out infinite;
+}
+.weather-loading__bird svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.weather-loading__bird--one {
+  animation-delay: 0s;
+}
+.weather-loading__bird--two {
+  animation-delay: 0.2s;
+}
+.weather-loading__bird--three {
+  animation-delay: 0.4s;
+}
+.weather-loading__message {
+  position: relative;
+  z-index: 1;
+  color: #173c78;
+  font-size: 17px;
+  font-weight: bold;
+  text-align: center;
+  margin-top: 15px;
+}
+
+.weather-loading__wing {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: loading-flap 0.35s ease-in-out infinite alternate;
+}
+
+@keyframes loading-flap {
+  from {
+    transform: rotate(-12deg);
+  }
+  to {
+    transform: rotate(25deg);
+  }
+}
+@keyframes loading-fly {
+  0%, 100% {
+    transform: translateY(0) rotate(-5deg);
+  }
+  50% {
+    transform: translateY(-18px) rotate(5deg);
+  }
+}
+@keyframes loading-clouds {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(600px);
+  }
+}
+@media (max-width: 500px) {
+  .weather-loading {
+    min-height: 260px;
+  }
+  .weather-loading__bird {
+    width: 70px;
+    height: 64px;
+    flex: 0 1 70px;
+    min-width: 0;
+  }
+  .weather-loading__bird svg {
+    width: 100%;
+    height: 100%;
+  }
+  .weather-loading__birds {
+    gap: 12px;
+  }
+  .weather-loading__message {
+    font-size: 15px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .weather-loading,
+  .weather-loading::before,
+  .weather-loading::after,
+  .weather-loading__bird {
+    animation: none;
   }
 }
 

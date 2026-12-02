@@ -22,6 +22,11 @@ L'application utilise les API [Open-Meteo](https://open-meteo.com/) pour recherc
 - 🌡️ Affichage de la pression atmosphérique.
 - 🌦️ Interprétation des conditions météorologiques avec des icônes et des descriptions.
 - 📅 Affichage des prévisions météorologiques des cinq prochains jours.
+- 🐦 Indicateur de chargement animé avec trois oiseaux illustrés en SVG.
+- ☁️ Animation de nuages sur un fond de ciel bleu pendant le chargement.
+- ⏱️ Durée minimale d'affichage de l'animation de chargement : une seconde.
+- 📱 Animation responsive avec des dimensions adaptées aux écrans mobiles.
+- ♿ Attributs d'accessibilité pour annoncer l'état de chargement et prise en compte de la préférence de réduction des animations.
 - ⚠️ Gestion des villes introuvables et des erreurs de requêtes API.
 - 🛡️ Gestion des erreurs de géolocalisation et utilisation d'un nom de remplacement lorsque la ville ne peut pas être identifiée.
 - 📱 Interface responsive adaptée aux petits écrans.
@@ -29,10 +34,11 @@ L'application utilise les API [Open-Meteo](https://open-meteo.com/) pour recherc
 ## 🛠️ Technologies utilisées
 
 - **HTML5** – Structure de l'application.
-- **CSS3 / SCSS** – Mise en page, styles modulaires et design responsive.
+- **CSS3 / SCSS** – Mise en page, styles modulaires, animations et design responsive.
 - **BEM** – Convention de nommage des classes CSS pour organiser les composants.
 - **JavaScript (Vanilla JS)** – Gestion des événements, manipulation du DOM et appels API.
 - **JavaScript ES Modules** – Organisation du code en modules indépendants.
+- **SVG** – Création des illustrations des oiseaux et animation de leurs ailes.
 - **Open-Meteo API** – Recherche des villes et récupération des données météorologiques.
 - **Nominatim / OpenStreetMap** – Géocodage inversé pour identifier une ville à partir de coordonnées GPS.
 - **Jest** – Tests automatisés des fonctions JavaScript.
@@ -50,9 +56,11 @@ Les styles sont répartis en plusieurs catégories :
 - `abstracts/` – Variables et éléments réutilisables.
 - `base/` – Styles de réinitialisation.
 - `layout/` – Structure principale de l'application et styles responsive.
-- `components/` – Logo, recherche, résultats météorologiques et pied de page.
+- `components/` – Logo, recherche, résultats météorologiques, indicateur de chargement et pied de page.
 
 La méthodologie BEM est utilisée pour organiser les classes CSS et faciliter la maintenance des composants.
+
+Les animations SCSS permettent notamment de faire voler les oiseaux, de faire bouger leurs ailes et de déplacer les nuages.
 
 La compilation SCSS génère le fichier `css/styles-new.css`, utilisé par l'application.
 
@@ -63,8 +71,9 @@ Le code JavaScript est réparti en plusieurs modules :
 - `services/weatherApi.js` – Gestion des requêtes vers les API Open-Meteo et Nominatim, notamment la recherche de villes, la récupération des données météo et le géocodage inversé.
 - `outils/weatherCodes.js` – Interprétation des codes météorologiques et association avec les descriptions correspondantes.
 - `components/weatherView.js` – Création et affichage des informations météorologiques, des prévisions et des messages d'erreur.
+- `components/loadingView.js` – Création de l'indicateur de chargement avec trois oiseaux illustrés en SVG.
 - `geolocation.js` – Récupération et traitement des données météorologiques à partir des coordonnées géographiques de l'utilisateur, avec gestion du nom de ville.
-- `script.js` – Point d'entrée de l'application et gestion des événements utilisateur.
+- `script.js` – Point d'entrée de l'application et gestion des événements utilisateur, des recherches et du chargement.
 - `script-original.js` – Conservation du script JavaScript d'origine.
 
 Cette organisation permet de séparer les appels API, la logique métier, l'affichage et les interactions utilisateur.
@@ -92,7 +101,8 @@ meteora/
 │
 ├── js/
 │   ├── components/
-│   │   └── weatherView.js
+│   │   ├── weatherView.js
+│   │   └── loadingView.js
 │   │
 │   ├── outils/
 │   │   └── weatherCodes.js
@@ -115,6 +125,7 @@ meteora/
 │   │   ├── _logo.scss
 │   │   ├── _search.scss
 │   │   ├── _results.scss
+│   │   ├── _loading.scss
 │   │   └── _footer.scss
 │   │
 │   ├── layout/
@@ -126,6 +137,7 @@ meteora/
 │
 ├── tests/
 │   ├── geolocation.test.js
+│   ├── loadingView.test.js
 │   ├── weatherApi.test.js
 │   ├── weatherCodes.test.js
 │   └── weatherView.test.js
@@ -206,6 +218,9 @@ Les tests couvrent :
 - La génération des messages d'erreur avec leur classe BEM.
 - La récupération des données météorologiques à partir des coordonnées géographiques.
 - La récupération du nom de la ville et la gestion du cas où celui-ci ne peut pas être identifié.
+- La création de l'indicateur de chargement.
+- La génération des trois oiseaux SVG et de leurs ailes animées.
+- L'affichage du message de chargement et la présence des attributs d'accessibilité.
 
 Pour lancer les tests :
 
@@ -213,7 +228,7 @@ Pour lancer les tests :
 npm test
 ```
 
-Le projet dispose actuellement de **22 tests automatisés**, répartis dans **4 suites de tests**.
+Le projet dispose actuellement de **28 tests automatisés**, répartis dans **5 suites de tests**.
 
 ## 🌐 API et sources de données
 
@@ -221,7 +236,7 @@ Ce projet utilise deux services externes :
 
 ### Open-Meteo
 
-[https://open-meteo.com/](https://open-meteo.com/)
+https://open-meteo.com/
 
 Utilisé pour :
 
@@ -232,7 +247,7 @@ Open-Meteo fournit des données météorologiques sans nécessiter de clé API p
 
 ### Nominatim — OpenStreetMap
 
-[https://nominatim.org/](https://nominatim.org/)
+https://nominatim.org/
 
 Utilisé pour effectuer le géocodage inversé (*Reverse Geocoding*).
 
@@ -245,6 +260,10 @@ L'utilisation du service public Nominatim doit respecter sa politique d'utilisat
 Météora possède une interface responsive conçue pour permettre une consultation simple et agréable des informations météorologiques, aussi bien sur ordinateur que sur mobile.
 
 L'interface privilégie une présentation claire des informations et une navigation intuitive entre la recherche par ville et la géolocalisation.
+
+Un indicateur de chargement animé accompagne désormais les recherches et la géolocalisation. Trois oiseaux colorés prennent leur envol dans un ciel bleu, accompagnés de nuages en mouvement, afin de rendre l'attente plus agréable.
+
+Les dimensions de l'animation sont adaptées aux écrans mobiles et les animations respectent la préférence de réduction des mouvements de l'utilisateur.
 
 ## 👨‍💻 Auteur
 
