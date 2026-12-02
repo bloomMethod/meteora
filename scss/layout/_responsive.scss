@@ -12,6 +12,7 @@
       }
       &__tagline {
         font-size: 10px;
+        white-space: nowrap;
       }
     }
     .search {
@@ -79,6 +80,13 @@
       }
       &__days {
         grid-template-columns: 1fr 1fr 1fr;
+      }
+      &__weekday {
+        font-size: 14px;
+        text-transform: capitalize;
+      }
+      &__temperatures {
+        font-size: 9px;
       }
     }
 

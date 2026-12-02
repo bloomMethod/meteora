@@ -1,6 +1,8 @@
 
 const GEOCODING_URL = "https://geocoding-api.open-meteo.com/v1/search";
 const WEATHER_URL = "https://api.open-meteo.com/v1/forecast";
+const REVERSE_GEOCODING_URL =
+  "https://nominatim.openstreetmap.org/reverse";
 
 // Rechercher une ville et obtenir ses coordonnées
 export async function getCityCoordinates(cityName) {
@@ -81,4 +83,42 @@ export async function getWeatherData(latitude, longitude) {
     current: current.current,
     forecast: forecast.daily,
   };
+}
+
+// Obtenir le nom de la ville à partir des coordonnées
+export async function getCityNameFromCoordinates(latitude, longitude) {
+  const url =
+    REVERSE_GEOCODING_URL +
+    "?lat=" +
+    latitude +
+    "&lon=" +
+    longitude +
+    "&format=jsonv2&addressdetails=1&zoom=10&accept-language=fr";
+
+  const response = await fetch(url);
+
+  if (!response.ok) {
+    throw new Error(
+      "Impossible de trouver le nom de la ville. Statut : " +
+        response.status,
+    );
+  }
+
+  const data = await response.json();
+
+  const address = data.address;
+
+  if (!address) {
+    throw new Error("Nom de ville introuvable");
+  }
+
+  return (
+    address.city ||
+    address.town ||
+    address.village ||
+    address.municipality ||
+    address.hamlet ||
+    address.county ||
+    "Ma position"
+  );
 }

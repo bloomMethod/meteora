@@ -1,6 +1,8 @@
 # 🌤️ Météora
 
-**Météora** est une application météorologique qui permet de rechercher une ville et de consulter ses conditions météorologiques actuelles ainsi que les prévisions des cinq prochains jours.
+Météora est une application web de prévisions météorologiques qui permet de consulter les conditions météo d'une ville ou de sa position géographique actuelle.
+
+Le projet a été développé avec HTML, SCSS et JavaScript, en utilisant des API externes pour récupérer les données météorologiques et les informations géographiques.
 
 Le projet utilise les API [Open-Meteo](https://open-meteo.com/) pour rechercher les villes et récupérer les données météorologiques.
 

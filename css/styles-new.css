@@ -239,6 +239,7 @@ body {
   }
   .weather-app .header__tagline {
     font-size: 10px;
+    white-space: nowrap;
   }
   .weather-app .search {
     grid-template-columns: 1fr 1fr;
@@ -299,6 +300,13 @@ body {
   }
   .weather-app .forecast__days {
     grid-template-columns: 1fr 1fr 1fr;
+  }
+  .weather-app .forecast__weekday {
+    font-size: 14px;
+    text-transform: capitalize;
+  }
+  .weather-app .forecast__temperatures {
+    font-size: 9px;
   }
   .weather-app .footer__text {
     font-size: 10px;
