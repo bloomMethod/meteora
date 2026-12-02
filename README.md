@@ -4,14 +4,18 @@ Météora est une application web de prévisions météorologiques qui permet de
 
 Le projet a été développé avec HTML, SCSS et JavaScript, en utilisant des API externes pour récupérer les données météorologiques et les informations géographiques.
 
-Le projet utilise les API [Open-Meteo](https://open-meteo.com/) pour rechercher les villes et récupérer les données météorologiques.
+L'application utilise les API [Open-Meteo](https://open-meteo.com/) pour rechercher les villes et récupérer les données météorologiques, ainsi que [Nominatim (OpenStreetMap)](https://nominatim.org/) pour identifier le nom d'une ville à partir des coordonnées géographiques de l'utilisateur.
 
-[Consulter le dépôt Météora](https://bloommethod.github.io/meteora/)
+[🌐 Consulter l'application Météora](https://bloommethod.github.io/meteora/)
+
+[📂 Consulter le dépôt GitHub](https://github.com/bloomMethod/meteora)
 
 ## ✨ Fonctionnalités
 
 - 🔎 Recherche météorologique par nom de ville.
 - ⌨️ Lancement d'une recherche avec la touche `Enter`.
+- 📍 Géolocalisation permettant de consulter la météo de sa position actuelle.
+- 🏙️ Identification et affichage du nom de la ville correspondant à la position géographique.
 - 🌡️ Affichage de la température actuelle et de la température ressentie.
 - 💧 Affichage du taux d'humidité.
 - 💨 Affichage de la vitesse du vent.
@@ -19,6 +23,7 @@ Le projet utilise les API [Open-Meteo](https://open-meteo.com/) pour rechercher 
 - 🌦️ Interprétation des conditions météorologiques avec des icônes et des descriptions.
 - 📅 Affichage des prévisions météorologiques des cinq prochains jours.
 - ⚠️ Gestion des villes introuvables et des erreurs de requêtes API.
+- 🛡️ Gestion des erreurs de géolocalisation et utilisation d'un nom de remplacement lorsque la ville ne peut pas être identifiée.
 - 📱 Interface responsive adaptée aux petits écrans.
 
 ## 🛠️ Technologies utilisées
@@ -27,14 +32,16 @@ Le projet utilise les API [Open-Meteo](https://open-meteo.com/) pour rechercher 
 - **CSS3 / SCSS** – Mise en page, styles modulaires et design responsive.
 - **BEM** – Convention de nommage des classes CSS pour organiser les composants.
 - **JavaScript (Vanilla JS)** – Gestion des événements, manipulation du DOM et appels API.
+- **JavaScript ES Modules** – Organisation du code en modules indépendants.
 - **Open-Meteo API** – Recherche des villes et récupération des données météorologiques.
+- **Nominatim / OpenStreetMap** – Géocodage inversé pour identifier une ville à partir de coordonnées GPS.
 - **Jest** – Tests automatisés des fonctions JavaScript.
 - **jsdom** – Simulation d'un environnement DOM pour tester les composants d'affichage.
 - **npm** – Gestion des dépendances et des scripts du projet.
 
 ## 🏗️ Architecture du projet
 
-Le projet est organisé en plusieurs modules afin de séparer les responsabilités et de faciliter la maintenance.
+Le projet est organisé en plusieurs modules afin de séparer les responsabilités, faciliter la maintenance et améliorer la lisibilité du code.
 
 ### SCSS
 
@@ -45,17 +52,22 @@ Les styles sont répartis en plusieurs catégories :
 - `layout/` – Structure principale de l'application et styles responsive.
 - `components/` – Logo, recherche, résultats météorologiques et pied de page.
 
+La méthodologie BEM est utilisée pour organiser les classes CSS et faciliter la maintenance des composants.
+
 La compilation SCSS génère le fichier `css/styles-new.css`, utilisé par l'application.
 
 ### JavaScript
 
 Le code JavaScript est réparti en plusieurs modules :
 
-- `services/weatherApi.js` – Gestion des requêtes vers les API Open-Meteo.
-- `outils/weatherCodes.js` – Interprétation des codes météorologiques.
-- `components/weatherView.js` – Création et affichage des informations météorologiques et des messages d'erreur.
+- `services/weatherApi.js` – Gestion des requêtes vers les API Open-Meteo et Nominatim, notamment la recherche de villes, la récupération des données météo et le géocodage inversé.
+- `outils/weatherCodes.js` – Interprétation des codes météorologiques et association avec les descriptions correspondantes.
+- `components/weatherView.js` – Création et affichage des informations météorologiques, des prévisions et des messages d'erreur.
+- `geolocation.js` – Récupération et traitement des données météorologiques à partir des coordonnées géographiques de l'utilisateur, avec gestion du nom de ville.
 - `script.js` – Point d'entrée de l'application et gestion des événements utilisateur.
 - `script-original.js` – Conservation du script JavaScript d'origine.
+
+Cette organisation permet de séparer les appels API, la logique métier, l'affichage et les interactions utilisateur.
 
 ## 📁 Structure du projet
 
@@ -81,32 +93,41 @@ meteora/
 ├── js/
 │   ├── components/
 │   │   └── weatherView.js
+│   │
 │   ├── outils/
 │   │   └── weatherCodes.js
+│   │
 │   ├── services/
 │   │   └── weatherApi.js
+│   │
+│   ├── geolocation.js
 │   ├── script.js
 │   └── script-original.js
 │
 ├── scss/
 │   ├── abstracts/
 │   │   └── _variables.scss
+│   │
 │   ├── base/
 │   │   └── _reset.scss
+│   │
 │   ├── components/
 │   │   ├── _logo.scss
 │   │   ├── _search.scss
 │   │   ├── _results.scss
 │   │   └── _footer.scss
+│   │
 │   ├── layout/
 │   │   ├── _main.scss
 │   │   ├── _container.scss
 │   │   └── _responsive.scss
+│   │
 │   └── styles.scss
 │
 ├── tests/
-│   ├── weatherCodes.test.js
+│   ├── geolocation.test.js
 │   ├── weatherApi.test.js
+│   ├── weatherCodes.test.js
 │   └── weatherView.test.js
 │
 ├── index.html
@@ -157,7 +178,11 @@ npm install
 
 ### 4. Lancer l'application
 
-Ouvrez `index.html` avec un serveur local, par exemple l'extension Live Server de VS Code.
+Ouvrez le projet avec un serveur local, par exemple l'extension Live Server de Visual Studio Code.
+
+L'utilisation d'un serveur local est nécessaire pour le bon fonctionnement des modules JavaScript et de la géolocalisation.
+
+La géolocalisation nécessite également l'autorisation de l'utilisateur et un contexte sécurisé (HTTPS ou localhost).
 
 ### 5. Compiler les styles SCSS
 
@@ -177,8 +202,10 @@ Les tests couvrent :
 - La recherche de villes et la récupération des données météo.
 - La gestion des erreurs de requêtes API.
 - La création des éléments HTML affichant les conditions météorologiques.
-- L'affichage des prévisions sur cinq jours.
+- L'affichage des prévisions météorologiques.
 - La génération des messages d'erreur avec leur classe BEM.
+- La récupération des données météorologiques à partir des coordonnées géographiques.
+- La récupération du nom de la ville et la gestion du cas où celui-ci ne peut pas être identifié.
 
 Pour lancer les tests :
 
@@ -186,21 +213,41 @@ Pour lancer les tests :
 npm test
 ```
 
-Le projet dispose actuellement de **20 tests automatisés**, répartis dans trois suites de tests.
+Le projet dispose actuellement de **22 tests automatisés**, répartis dans **4 suites de tests**.
 
-## 🌐 API
+## 🌐 API et sources de données
 
-Ce projet utilise les API [Open-Meteo](https://open-meteo.com/) :
+Ce projet utilise deux services externes :
+
+### Open-Meteo
+
+[https://open-meteo.com/](https://open-meteo.com/)
+
+Utilisé pour :
 
 - **Geocoding API** – Recherche d'une ville et récupération de ses coordonnées géographiques.
 - **Forecast API** – Récupération des conditions météorologiques actuelles et des prévisions sur cinq jours.
 
 Open-Meteo fournit des données météorologiques sans nécessiter de clé API pour l'utilisation standard de ses services.
 
+### Nominatim — OpenStreetMap
+
+[https://nominatim.org/](https://nominatim.org/)
+
+Utilisé pour effectuer le géocodage inversé (*Reverse Geocoding*).
+
+Ce service permet de convertir les coordonnées GPS obtenues grâce à la géolocalisation du navigateur en un nom de ville.
+
+L'utilisation du service public Nominatim doit respecter sa politique d'utilisation, notamment ses limites de requêtes. Les données doivent être attribuées à OpenStreetMap.
+
 ## 🎨 Design
 
 Météora possède une interface responsive conçue pour permettre une consultation simple et agréable des informations météorologiques, aussi bien sur ordinateur que sur mobile.
 
+L'interface privilégie une présentation claire des informations et une navigation intuitive entre la recherche par ville et la géolocalisation.
+
 ## 👨‍💻 Auteur
 
 Projet personnel réalisé dans le cadre du développement web front-end.
+
+**Météora — La météo, où que vous soyez.**
