@@ -91,15 +91,40 @@ function getUserLocation() {
       }
     },
     function (error) {
-      console.error("Erreur de géolocalisation :", error.message);
+      console.error("Erreur de géolocalisation :", error.code, error.message);
+
+      let message = "";
+
+      switch (error.code) {
+        case error.PERMISSION_DENIED:
+          message =
+            "Accès à votre position refusé. Autorisez la géolocalisation dans les réglages de votre navigateur.";
+          break;
+
+        case error.POSITION_UNAVAILABLE:
+          message =
+            "Votre position est actuellement indisponible. Vérifiez que la localisation est activée sur votre appareil.";
+          break;
+
+        case error.TIMEOUT:
+          message =
+            "La recherche de votre position a pris trop de temps. Veuillez réessayer.";
+          break;
+
+        default:
+          message =
+            "Impossible d'obtenir votre position. Veuillez rechercher une ville.";
+      }
 
       results.innerHTML = "";
 
-      const errorMessage = renderErrorMessage(
-        "Impossible d'obtenir votre position. Vérifiez les autorisations de votre navigateur ou recherchez une ville.",
-      );
-
+      const errorMessage = renderErrorMessage(message);
       results.appendChild(errorMessage);
+    },
+    {
+      enableHighAccuracy: false,
+      timeout: 15000,
+      maximumAge: 60000,
     },
   );
 }
